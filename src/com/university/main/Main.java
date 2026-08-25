@@ -3,7 +3,8 @@ package com.university.main;
 import com.university.model.*;
 import java.util.Scanner;
 
-public class Main {
+public class
+Main {
     private static University university = new University();
 
     public static void main(String[] args) {
@@ -68,18 +69,18 @@ public class Main {
 
         while (choice != 6) {
             System.out.println("\n==========================================");
-            System.out.println("    UNIVERSITY SYSTEM - MAIN MENU         ");
+            System.out.println("    SISTEMA UNIVERSITARIO - MENÚ PRINCIPAL");
             System.out.println("==========================================");
-            System.out.println("1. Print all professors with their data");
-            System.out.println("2. Print all classes & select a class to view details");
-            System.out.println("3. Create a new student & add to an existing class");
-            System.out.println("4. Create a new class with teacher & students");
-            System.out.println("5. List all classes for a student (search by ID)");
-            System.out.println("6. Exit");
-            System.out.print("Select an option (1-6): ");
+            System.out.println("1. Mostrar todos los profesores con sus datos");
+            System.out.println("2. Mostrar todas las clases y seleccionar una para ver detalles");
+            System.out.println("3. Crear un nuevo estudiante y agregarlo a una clase existente");
+            System.out.println("4. Crear una nueva clase con profesor y estudiantes");
+            System.out.println("5. Listar todas las clases de un estudiante (buscar por ID)");
+            System.out.println("6. Salir");
+            System.out.print("Seleccione una opción (1-6): ");
 
             if (!scanner.hasNextInt()) {
-                System.out.println("Invalid input. Enter a number.");
+                System.out.println("Entrada inválida. Ingrese un número.");
                 scanner.next();
                 continue;
             }
@@ -100,17 +101,17 @@ public class Main {
                     for (int i = 0; i < university.getClasses().size(); i++) {
                         System.out.println((i + 1) + ". " + university.getClasses().get(i).getClassName());
                     }
-                    System.out.print("Select class number for details (0 to exit): ");
+                    System.out.print("Seleccione el número de la clase para ver detalles (0 para salir): ");
                     int classIdx = scanner.nextInt() - 1;
                     scanner.nextLine();
 
                     if (classIdx >= 0 && classIdx < university.getClasses().size()) {
                         UniversityClass selected = university.getClasses().get(classIdx);
-                        System.out.println("\n=== CLASS DETAILS ===");
-                        System.out.println("Class: " + selected.getClassName());
-                        System.out.println("Room:  " + selected.getAssignedClassroom());
-                        System.out.println("Teacher: " + selected.getTeacher().getName());
-                        System.out.println("Students:");
+                        System.out.println("\n=== DETALLES DE LA CLASE ===");
+                        System.out.println("Clase: " + selected.getClassName());
+                        System.out.println("Aula:  " + selected.getAssignedClassroom());
+                        System.out.println("Profesor: " + selected.getTeacher().getName());
+                        System.out.println("Estudiantes:");
                         for (Student st : selected.getStudents()) {
                             System.out.println("  - " + st);
                         }
@@ -118,16 +119,16 @@ public class Main {
                     break;
 
                 case 3:
-                    System.out.print("Enter Student Name: ");
+                    System.out.print("Ingrese el nombre del estudiante: ");
                     String name = scanner.nextLine();
-                    System.out.print("Enter Student Age: ");
+                    System.out.print("Ingrese la edad del estudiante: ");
                     int age = scanner.nextInt();
                     scanner.nextLine();
 
                     Student newStudent = new Student(name, age);
                     university.addStudent(newStudent);
 
-                    System.out.println("Select class to enroll student:");
+                    System.out.println("Seleccione la clase para matricular al estudiante:");
                     for (int i = 0; i < university.getClasses().size(); i++) {
                         System.out.println((i + 1) + ". " + university.getClasses().get(i).getClassName());
                     }
@@ -136,17 +137,17 @@ public class Main {
 
                     if (targetClass >= 0 && targetClass < university.getClasses().size()) {
                         university.getClasses().get(targetClass).addStudent(newStudent);
-                        System.out.println("-> Student enrolled successfully!");
+                        System.out.println("-> Estudiante matriculado exitosamente!");
                     }
                     break;
 
                 case 4:
-                    System.out.print("Enter Class Name: ");
+                    System.out.print("Ingrese el nombre de la clase: ");
                     String className = scanner.nextLine();
-                    System.out.print("Enter Classroom: ");
+                    System.out.print("Ingrese el aula: ");
                     String classroom = scanner.nextLine();
 
-                    System.out.println("Select a Teacher:");
+                    System.out.println("Seleccione un profesor:");
                     for (int i = 0; i < university.getTeachers().size(); i++) {
                         System.out.println((i + 1) + ". " + university.getTeachers().get(i).getName());
                     }
@@ -157,17 +158,17 @@ public class Main {
                         Teacher t = university.getTeachers().get(teacherIdx);
                         UniversityClass newClass = new UniversityClass(className, classroom, t);
                         university.addClass(newClass);
-                        System.out.println("-> Class created successfully!");
+                        System.out.println("-> Clase creada exitosamente!");
                     }
                     break;
 
                 case 5:
-                    System.out.print("Enter Student ID to search: ");
+                    System.out.print("Ingrese el ID del estudiante a buscar: ");
                     int id = scanner.nextInt();
                     scanner.nextLine();
 
                     boolean found = false;
-                    System.out.println("\nClasses enrolled:");
+                    System.out.println("\nClases inscritas:");
                     for (UniversityClass uc : university.getClasses()) {
                         for (Student st : uc.getStudents()) {
                             if (st.getId() == id) {
@@ -178,16 +179,16 @@ public class Main {
                         }
                     }
                     if (!found) {
-                        System.out.println("No classes found for Student ID " + id);
+                        System.out.println("No se encontraron clases para el estudiante con ID " + id);
                     }
                     break;
 
                 case 6:
-                    System.out.println("Exiting system. Goodbye!");
+                    System.out.println("Saliendo del sistema. ¡Hasta luego!");
                     break;
 
                 default:
-                    System.out.println("Invalid choice.");
+                    System.out.println("Opción inválida.");
                     break;
             }
         }
